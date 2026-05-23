@@ -21,9 +21,8 @@ export async function scrapeCompetitorGap(url: string): Promise<string> {
     let content = `COMPETITOR GAP ANALYSIS: ${url}\n`;
     content += `==========================================\n\n`;
 
-    // Extract headings and paragraphs
     $("h1, h2, h3, p").each((_, element) => {
-      const tagName = element.tagName.toUpperCase();
+      const tagName = (element as any).tagName.toUpperCase();
       const text = $(element).text().trim();
       
       if (text) {
@@ -39,7 +38,8 @@ export async function scrapeCompetitorGap(url: string): Promise<string> {
 
     return content;
   } catch (error) {
-    console.error(`[competitor-gap] Error during scraping: ${error instanceof Error ? error.message : String(error)}`);
-    throw new Error(`Failed to scrape competitor data from ${url}. The site may be blocking automated requests.`);
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error(`[competitor-gap] Error during scraping: ${errorMessage}`);
+    return `ERROR: Failed to scrape competitor data from ${url}. ${errorMessage}. The site may be blocking automated requests.`;
   }
 }

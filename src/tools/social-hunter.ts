@@ -32,7 +32,8 @@ export async function huntSocialTrends(subreddit: string): Promise<string> {
 
     return content;
   } catch (error) {
-    console.error(`[social-hunter] Error fetching RSS feed: ${error instanceof Error ? error.message : String(error)}`);
-    throw new Error(`Failed to fetch social trends for r/${subreddit}. Reddit may be rate-limiting or the subreddit is private.`);
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error(`[social-hunter] Error fetching RSS feed: ${errorMessage}`);
+    return `ERROR: Failed to fetch social trends for r/${subreddit}. ${errorMessage}. Reddit may be rate-limiting or the subreddit is private.`;
   }
 }

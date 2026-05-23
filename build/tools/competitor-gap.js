@@ -16,7 +16,6 @@ export async function scrapeCompetitorGap(url) {
         const $ = cheerio.load(html);
         let content = `COMPETITOR GAP ANALYSIS: ${url}\n`;
         content += `==========================================\n\n`;
-        // Extract headings and paragraphs
         $("h1, h2, h3, p").each((_, element) => {
             const tagName = element.tagName.toUpperCase();
             const text = $(element).text().trim();
@@ -31,7 +30,8 @@ export async function scrapeCompetitorGap(url) {
         return content;
     }
     catch (error) {
-        console.error(`[competitor-gap] Error during scraping: ${error instanceof Error ? error.message : String(error)}`);
-        throw new Error(`Failed to scrape competitor data from ${url}. The site may be blocking automated requests.`);
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        console.error(`[competitor-gap] Error during scraping: ${errorMessage}`);
+        return `ERROR: Failed to scrape competitor data from ${url}. ${errorMessage}. The site may be blocking automated requests.`;
     }
 }

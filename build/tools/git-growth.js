@@ -23,7 +23,8 @@ export async function generateGitGrowthDraft() {
         return stdout;
     }
     catch (error) {
-        console.error(`[git-growth] Error during git log execution: ${error instanceof Error ? error.message : String(error)}`);
-        throw new Error("Failed to fetch git growth data. Ensure you are in a git repository.");
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        console.error(`[git-growth] Error during git log execution: ${errorMessage}`);
+        return `ERROR: Failed to fetch git growth data. ${errorMessage}. Ensure you are in a git repository.`;
     }
 }
