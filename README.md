@@ -1,117 +1,340 @@
-# GrowthMCP: Universal Chief Growth Officer (CGO) Server
+# GrowthMCP
 
-GrowthMCP is a stateless Model Context Protocol (MCP) server that automates strategic growth, marketing analysis, and social intelligence for software developers. It acts as an autonomous Chief Growth Officer, allowing AI agents to perform market research and growth execution without compromising source code integrity.
+Autonomous Growth Intelligence Infrastructure for Startups and AI Agents
+
+GrowthMCP is a Model Context Protocol (MCP) server designed to help startups automate growth research, market intelligence, SEO analysis, competitor tracking, and outreach workflows using AI agents.
+
+It enables Claude Code, Cursor, Gemini CLI, Windsurf, and other MCP-compatible environments to execute growth-focused workflows through a secure and structured interface.
+
+GrowthMCP acts as an AI-native Chief Growth Officer for modern startups.
+
+---
+
+## Architecture
+
+![GrowthMCP Architecture](arch.png)
+
+---
+
+## Overview
+
+Startups often struggle with:
+
+* identifying market demand
+* finding high-intent users
+* understanding competitors
+* preparing launch campaigns
+* improving visibility
+* managing growth workflows
+
+GrowthMCP provides a unified growth intelligence layer that allows AI agents to automate these operations without modifying application source code.
+
+The platform focuses on:
+
+* startup growth operations
+* market research
+* social intelligence
+* launch preparation
+* SEO analysis
+* lead discovery
+* competitor tracking
+
+---
+
+## Why GrowthMCP?
+
+AI agents can already write code.
+
+Modern startups also need:
+
+* market intelligence
+* audience research
+* competitive analysis
+* growth execution
+* acquisition workflows
+* launch preparation
+
+GrowthMCP gives AI agents access to structured startup growth operations through the Model Context Protocol (MCP).
 
 ---
 
 ## Core Capabilities
 
-GrowthMCP bridges the gap between technical development and market success through three specialized intelligence layers:
+### Strategic Analysis
 
-### 1. Strategic Analysis
-Transforms internal project data into market-facing assets.
-- Launch Campaign Generation: Analyzes Git history to draft benefit-driven product announcements.
-- Project Context Extraction: Identifies target personas and community niches from local metadata.
+Analyze startup and product context to generate growth-focused insights.
 
-### 2. Social Intelligence
-Identifies and scores potential leads across social ecosystems.
-- Social Trend Hunting: Scans platforms like Reddit for high-signal discussions.
-- Intent-Based Lead Scoring: Ranks leads on a scale of 1-100 based on purchase intent and problem urgency.
-- Verified Summarization: Creates trusted reports of social threads with direct citations and author attribution.
+Features:
 
-### 3. Growth Execution
-Automates the foundational tasks required for user acquisition.
-- SEO Audit: Scans local files for keyword density and identifies long-tail SEO opportunities.
-- Competitor Gap Analysis: Audits competitor positioning to identify market weaknesses.
-- Outreach Automation: Generates personalized, non-spammy communication drafts for identified leads.
+* Startup positioning analysis
+* Launch campaign generation
+* Git history intelligence
+* Product messaging analysis
+* Audience and persona detection
+
+Example Use Cases:
+
+* Generate launch messaging from repository activity
+* Create startup positioning summaries
+* Identify target audience categories
+* Analyze product communication gaps
 
 ---
 
-## Installation and Integration
+### Social Intelligence
 
-GrowthMCP is built on the universal MCP standard and is compatible with all MCP-enabled environments.
+Discover real user pain points and growth opportunities across online communities.
+
+Features:
+
+* Startup trend discovery
+* Reddit discussion monitoring
+* High-intent lead scoring
+* Verified thread summarization
+* Community pain point analysis
+
+Example Use Cases:
+
+* Find users actively searching for solutions
+* Discover startup-related market gaps
+* Monitor developer and SaaS discussions
+* Analyze customer frustration patterns
+
+---
+
+### Growth Execution
+
+Automate foundational startup growth workflows.
+
+Features:
+
+* SEO auditing
+* Long-tail keyword analysis
+* Competitor gap analysis
+* Personalized outreach generation
+* Growth optimization insights
+
+Example Use Cases:
+
+* Improve search visibility
+* Analyze competitor positioning
+* Generate outreach drafts
+* Discover SEO opportunities
+
+---
+
+## Example Workflow
+
+```text
+1. Scan startup and developer discussions
+2. Detect pain points and opportunities
+3. Score high-intent leads
+4. Analyze competitor positioning
+5. Generate launch messaging
+6. Create outreach drafts
+7. Suggest SEO improvements
+```
+
+---
+
+## Available Tools
+
+| Tool                       | Category | Description                                |
+| -------------------------- | -------- | ------------------------------------------ |
+| `audit_seo`                | SEO      | Analyze keyword density and metadata gaps  |
+| `hunt_social_trends`       | Social   | Scan Reddit discussions and startup trends |
+| `score_leads`              | Social   | Rank leads using intent-based scoring      |
+| `summarize_post`           | Social   | Generate verified summaries with citations |
+| `analyze_competitor_gap`   | Strategy | Identify competitor positioning weaknesses |
+| `generate_outreach`        | Growth   | Generate personalized outreach drafts      |
+| `generate_launch_campaign` | Strategy | Convert Git history into launch messaging  |
+
+---
+
+## Installation
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- npm
 
-### 1. Global Setup
-Clone the repository and build the production distribution:
+* Node.js v18+
+* npm
+
+---
+
+### Clone Repository
+
 ```bash
-git clone https://github.com/your-username/growthmcp.git
-cd growthmcp
+git clone https://github.com/sreevastha/GrowthMCP.git
+cd GrowthMCP
+```
+
+---
+
+### Install Dependencies
+
+```bash
 npm install
+```
+
+---
+
+### Build Project
+
+```bash
 npm run build
 ```
 
-### 2. Integration with Gemini CLI
-Add the server to your Gemini configuration:
-```bash
-gemini mcp add growth-mcp node [ABSOLUTE_PATH_TO_BUILD]/index.js
-```
+---
 
-### 3. Integration with Claude Code
-For Anthropic's Claude Code, add the server to your `claude_desktop_config.json`:
+## MCP Integration
+
+### Claude Code
+
+Add the server to your `claude_desktop_config.json`:
+
 ```json
 {
   "mcpServers": {
     "growth-mcp": {
       "command": "node",
-      "args": ["[ABSOLUTE_PATH_TO_BUILD]/index.js"]
+      "args": ["ABSOLUTE_PATH/build/index.js"]
     }
   }
 }
 ```
 
-### 4. Integration with IDEs (Cursor / Windsurf)
-Navigate to the MCP settings in your editor and add a new "stdio" server:
-- Name: GrowthMCP
-- Command: `node`
-- Argument: `[ABSOLUTE_PATH_TO_BUILD]/index.js`
+---
+
+### Gemini CLI
+
+```bash
+gemini mcp add growth-mcp node ABSOLUTE_PATH/build/index.js
+```
 
 ---
 
-## Tool Reference
+### Cursor / Windsurf
 
-| Command | Category | Description |
-| :--- | :--- | :--- |
-| `audit_seo` | SEO | Scans local files for keyword density and meta-data gaps. |
-| `hunt_social_trends` | Social | Fetches and tags discussions from specified subreddits. |
-| `score_leads` | Social | Ranks social posts by intent-to-purchase scores. |
-| `summarize_post` | Social | Creates verified summaries of threads with author citations. |
-| `analyze_competitor_gap` | Strategy | Scrapes competitor URLs to identify positioning weaknesses. |
-| `generate_outreach` | Growth | Creates personalized outreach drafts for specific leads. |
-| `generate_launch_campaign`| Strategy | Converts Git history into structured launch plans. |
+Configure a new MCP stdio server:
+
+| Field     | Value                        |
+| --------- | ---------------------------- |
+| Name      | GrowthMCP                    |
+| Command   | node                         |
+| Arguments | ABSOLUTE_PATH/build/index.js |
 
 ---
 
-## Safety and Security: rules.md
+## Security Model
 
-GrowthMCP follows a strict "Read-Only" mandate for your source code. The included `rules.md` file serves as a global safety protocol for AI agents (Claude, Gemini, GPT). It explicitly forbids agents from modifying your codebase while allowing full access to growth intelligence tools.
+GrowthMCP follows a strict read-only architecture.
+
+The included `rules.md` safety layer prevents AI agents from:
+
+* modifying repositories
+* deleting files
+* rewriting application code
+* performing destructive operations
+
+The server is designed only for:
+
+* analysis
+* intelligence gathering
+* research workflows
+* growth automation
+
+This architecture makes GrowthMCP safer for startup and production environments.
 
 ---
 
 ## Technical Specifications
-- Runtime: Node.js / TypeScript
-- Protocol: Model Context Protocol (MCP) via stdio
-- Architecture: Stateless (No local data persistence)
-- Dependencies: @modelcontextprotocol/sdk, Cheerio, RSS-Parser, Zod
+
+| Category     | Technology                   |
+| ------------ | ---------------------------- |
+| Runtime      | Node.js                      |
+| Language     | TypeScript                   |
+| Protocol     | Model Context Protocol (MCP) |
+| Architecture | Stateless                    |
+| Validation   | Zod                          |
+| Parsing      | Cheerio                      |
+| Feeds        | RSS Parser                   |
+
+---
+
+## Startup Use Cases
+
+### Early-Stage Startups
+
+* Validate product positioning
+* Monitor customer pain points
+* Generate launch campaigns
+
+### SaaS Products
+
+* Analyze competitors
+* Discover SEO opportunities
+* Identify acquisition channels
+
+### Indie Founders
+
+* Automate growth research
+* Find target communities
+* Generate outreach drafts
+
+### AI Agent Workflows
+
+* Execute autonomous growth operations
+* Perform market intelligence analysis
+* Generate structured startup insights
+
+---
+
+## Project Structure
+
+```text
+src/
+├── tools/
+├── services/
+├── utils/
+├── types/
+└── index.ts
+```
 
 ---
 
 ## Contributing
 
-GrowthMCP is an open-source project, and we welcome contributions from the community to expand the capabilities of the universal CGO engine.
+Contributions are welcome.
 
-### How to Contribute:
-1. **Fork** the repository to your own GitHub account.
-2. **Clone** your fork locally.
-3. **Create a feature branch** for your changes (`git checkout -b feature/amazing-new-tool`).
-4. **Commit** your changes with clear, professional messages.
-5. **Push** your branch to your fork.
-6. **Open a Pull Request** against the main repository with a detailed description of your improvements.
+Areas of interest:
 
-We are particularly interested in new social connectors (Hacker News, LinkedIn), improved lead scoring algorithms, and expanded SEO auditing capabilities.
+* social intelligence improvements
+* lead scoring enhancements
+* SEO analysis improvements
+* startup intelligence workflows
+* MCP integrations
+
+### Contribution Steps
+
+1. Fork the repository.
+2. Create a feature branch: `git checkout -b feature/feature-name`
+3. Commit your changes: `git commit -m "Add feature"`
+4. Push to your fork: `git push origin feature/feature-name`
+5. Open a Pull Request.
+
+---
 
 ## License
-This project is licensed under the MIT License.
+
+MIT License
+
+---
+
+## Author
+
+Sreevastha Thotamsetty
+
+GitHub:
+https://github.com/sreevastha
+
+LinkedIn:
+https://linkedin.com/in/sreevasthathotamsetty
