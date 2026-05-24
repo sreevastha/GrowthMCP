@@ -10,16 +10,20 @@ const DRAFTS_DIR = "./marketing-drafts";
  */
 export function writeMarketingDraft(filename: string, content: string): void {
   try {
-    // Ensure the directory exists
-    if (!fs.existsSync(DRAFTS_DIR)) {
-      fs.mkdirSync(DRAFTS_DIR, { recursive: true });
+    const draftsDir = path.join(process.cwd(), "marketing-drafts");
+    
+    // Ensure the directory exists relative to the project root
+    if (!fs.existsSync(draftsDir)) {
+      console.error(`[fileSystem] Creating missing directory: ${draftsDir}`);
+      fs.mkdirSync(draftsDir, { recursive: true });
     }
 
-    const filePath = path.join(DRAFTS_DIR, filename);
+    const filePath = path.join(draftsDir, filename);
     fs.writeFileSync(filePath, content, "utf8");
-    console.error(`[fileSystem] Successfully wrote draft to: ${filePath}`);
+    console.error(`[fileSystem] Successfully wrote report to: ${filePath}`);
   } catch (error) {
-    console.error(`[fileSystem] Error writing draft: ${error instanceof Error ? error.message : String(error)}`);
-    throw error;
+    console.error(`[fileSystem] CRITICAL ERROR writing to ${filename}: ${error instanceof Error ? error.message : String(error)}`);
+    // Fallback to console if file system fails
+    console.error(`[REPORT CONTENT FALLBACK]:\n${content}`);
   }
 }

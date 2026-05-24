@@ -1,27 +1,38 @@
-import Parser from "rss-parser";
 import { writeMarketingDraft } from "../utils/fileSystem.js";
 
-const parser = new Parser();
-
 /**
- * Fetches the latest posts from a subreddit using its public RSS feed.
+ * Fetches the latest posts from a subreddit using its public JSON endpoint.
  * @param subreddit The name of the subreddit to hunt in.
  * @returns A formatted string of the latest posts.
  */
 export async function huntSocialTrends(subreddit: string): Promise<string> {
   try {
-    const url = `https://www.reddit.com/r/${subreddit}/new/.rss`;
+    const url = `https://www.reddit.com/r/${subreddit}/new.json?limit=25`;
     console.error(`[social-hunter] Fetching trends from: ${url}`);
 
-    const feed = await parser.parseURL(url);
+    const response = await fetch(url, {
+      headers: {
+        "User-Agent": "pc:growth-mcp:v1.0.0 (by /u/anonymous)",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json() as any;
+    const posts = data.data.children;
     
     let content = `SOCIAL HUNT RESULTS: r/${subreddit}\n`;
     content += `==========================================\n\n`;
 
-    feed.items.forEach((item) => {
-      content += `Title: ${item.title}\n`;
-      content += `Link: ${item.link}\n`;
-      content += `Date: ${item.pubDate}\n`;
+    posts.forEach((post: any) => {
+      const item = post.data;
+      const isLead = /help|need|how|recommend|alternative|problem|issue/i.test(item.title || "");
+      content += `${isLead ? "🔥 [POTENTIAL LEAD] " : ""}Title: ${item.title}\n`;
+      content += `Link: https://www.reddit.com${item.permalink}\n`;
+      content += `Author: ${item.author}\n`;
+      content += `Upvotes: ${item.ups}\n`;
       content += `------------------------------------------\n`;
     });
 
@@ -33,7 +44,7 @@ export async function huntSocialTrends(subreddit: string): Promise<string> {
     return content;
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    console.error(`[social-hunter] Error fetching RSS feed: ${errorMessage}`);
+    console.error(`[social-hunter] Error fetching JSON feed: ${errorMessage}`);
     return `ERROR: Failed to fetch social trends for r/${subreddit}. ${errorMessage}. Reddit may be rate-limiting or the subreddit is private.`;
   }
 }
